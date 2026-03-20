@@ -1,0 +1,12 @@
+{% extends "core/index.html" %}
+
+{% block content %}
+
+{% if mensaje %}
+<h2>
+    {{mensaje}}
+</h2>
+{% endif %}
+
+<a href="{% url 'libro_list' %}">libro_list</a>
+{% endblock content %}
