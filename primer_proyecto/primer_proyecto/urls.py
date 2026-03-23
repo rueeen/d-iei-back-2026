@@ -22,6 +22,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('libros/', views.libro_list, name='libro_list'),
-    path('formulario/', views.formulario_libro, name='formulario'),
+    path('libro/formulario/', views.formulario_libro, name='libro_form'),
     path('libro/create', views.libro_create, name='create'),
+    path('libro/delete/<str:isbn>/', views.libro_delete, name='delete'),
+    path('libro/formulario/<str:isbn>/', views.libro_update_form, name='libro_update_form'),
+    path('libro/update/', views.libro_update, name='update'),
 ]

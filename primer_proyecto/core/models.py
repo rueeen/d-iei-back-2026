@@ -28,3 +28,17 @@ class Libreria:
                 return libro
         return None
     
+    def eliminar_libro(self, isbn):
+        libro = self.buscar_libro(isbn)
+        if libro:
+            self.lista_libros.remove(libro)
+            return {'mensaje': 'Libro eliminado'}
+        return {'mensaje': 'Libro no encontrado'}
+        
+    def actualizar_libro(self, nuevo_libro:Libro):
+        libro = self.buscar_libro(nuevo_libro.isbn)
+        if libro is None:
+            return {'mensaje': 'Libro no encontrado'}
+        libro.titulo = nuevo_libro.titulo
+        libro.descripcion = nuevo_libro.descripcion
+        return {'mensaje':'Libro actualizado'}

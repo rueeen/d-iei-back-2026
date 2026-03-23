@@ -30,3 +30,28 @@ def libro_create(request):
     return render(request, 'core/libro_create.html', mensaje)
 
 # Crear vista para eliminar
+def libro_delete(request, isbn):
+    mensaje = libreria.eliminar_libro(isbn)
+    return render(request, 'core/libro_delete.html', mensaje)
+
+def libro_update_form(request, isbn):
+    libro = libreria.buscar_libro(isbn)
+    if libro is None:
+        return render(request, 'core/formulario_actualizar.html', {'error': 'Libro no encontrado'})
+    return render(request, 'core/formulario_actualizar.html', {'libro':libro})
+
+def libro_update(request):
+    # Sacando info desde request
+    isbn:str = request.POST.get('isbn')
+    titulo:str = request.POST.get('titulo')
+    descripcion:str = request.POST.get('descripcion')
+    
+    if isbn.strip() == "" or titulo.strip() == "" or descripcion.strip() == "":
+        mensaje = "Campos vacios"
+        return render(request, 'core/libro_create.html', {'mensaje':mensaje})
+    
+    libro = Libro(isbn, titulo, descripcion)
+    
+    mensaje = libreria.actualizar_libro(libro)
+    
+    return render(request, 'core/libro_update.html', mensaje)

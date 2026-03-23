@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Listado libros</h1>
 
-<a href="{% url 'formulario' %}">nuevo + </a>
+<a href="{% url 'libro_form' %}">nuevo + </a>
 
 {% if libros %}
 <table>
@@ -22,7 +22,17 @@
             <td>{{ l.isbn }}</td>
             <td>{{ l.titulo }}</td>
             <td>{{ l.descripcion }}</td>
-            <td><a href="#">Eliminar</a></td>
+            <td>
+                <!--
+                <form method="POST" action="{% url 'delete' l.isbn %}">
+                    {% csrf_token %}
+                    <input type="text" value="{{l.isbn}}" name="isbn" hidden/>
+                    <button type="submit">Eliminar</button>
+                </form>
+                -->
+                <a href="{% url 'delete' l.isbn %}">Eliminar</a>
+                <a href="{% url 'libro_update_form' l.isbn %}">Actualizar</a>
+            </td>
         </tr>
         {% endfor %}
     </tbody>
